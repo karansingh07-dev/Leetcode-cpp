@@ -1,34 +1,21 @@
 class Solution {
 public:
+    int lengthOfLIS(vector<int>& nums) {
+        int n= nums.size();
 
-    int dp[2501][2501];
+        vector<int>dp(n,1);
+        int maxLis=1;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<i;j++){
+                if(nums[i]>nums[j]){
+                    dp[i] = max(dp[i],dp[j]+1);
+                    maxLis=max(maxLis,dp[i]);
+                }
 
-    int solve(vector<int>& nums, int i, int p) {
-
-        if(i >= nums.size())
-            return 0;
-
-        if(p != -1 && dp[i][p] != -1)
-            return dp[i][p];
-
-        int take = 0;
-
-        if(p == -1 || nums[p] < nums[i]) {
-            take = 1 + solve(nums, i+1, i);
+               
+            }
         }
 
-        int skip = solve(nums, i+1, p);
-
-        if(p != -1)
-            return dp[i][p] = max(take, skip);
-
-        return max(take, skip);
-    }
-
-    int lengthOfLIS(vector<int>& nums) {
-
-        memset(dp, -1, sizeof(dp));
-
-        return solve(nums, 0, -1);
+        return maxLis;
     }
 };
