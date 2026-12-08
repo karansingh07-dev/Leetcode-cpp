@@ -1,7 +1,7 @@
 class Solution {
 public:
     int n;
-     int dp[1001][1001];
+    
     bool isPred(string& prev, string& curr) {
 
         int M = prev.length();
@@ -28,35 +28,26 @@ public:
         return word1.length() < word2.length();
     }
 
-    int lis(vector<string>& words, int prev_idx, int curr_idx) {
-
-        if(curr_idx == n)
-            return 0;
-
-         
-        if(prev_idx != -1 && dp[prev_idx][curr_idx] != -1)
-            return dp[prev_idx][curr_idx];
-
-        int taken = 0;
-
-        if(prev_idx == -1 || isPred(words[prev_idx], words[curr_idx])) {
-            taken = 1 + lis(words, curr_idx, curr_idx + 1);
-        }
-
-        int skip = lis(words, prev_idx, curr_idx + 1);
-
-        if(prev_idx!=-1)
-            dp[prev_idx][curr_idx]=max(taken,skip);
-
-        return max(taken, skip);
-    }
+    
 
     int longestStrChain(vector<string>& words) {
 
         n = words.size();
-      memset(dp,-1,sizeof(dp));
+    
         sort(words.begin(), words.end(), myFunction);
+        vector<int>t(n,1);
 
-        return lis(words, -1, 0);
+        int maxL=1;
+        for(int i=0;i<n;i++){
+            for(int j=0;j<i;j++){
+               if(isPred(words[j], words[i])) {
+                    t[i] = max(t[i], t[j]+1);
+                    maxL = max(maxL, t[i]);
+                }
+            }
+        }
+
+        return maxL;
+            
     }
 };
