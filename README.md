@@ -265,6 +265,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0509-fibonacci-number](https://github.com/HackHero433/Leetcode-cpp/tree/master/0509-fibonacci-number) |
 | [0646-maximum-length-of-pair-chain](https://github.com/HackHero433/Leetcode-cpp/tree/master/0646-maximum-length-of-pair-chain) |
 | [1048-longest-string-chain](https://github.com/HackHero433/Leetcode-cpp/tree/master/1048-longest-string-chain) |
+| [1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons](https://github.com/HackHero433/Leetcode-cpp/tree/master/1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons) |
 | [1911-maximum-alternating-subsequence-sum](https://github.com/HackHero433/Leetcode-cpp/tree/master/1911-maximum-alternating-subsequence-sum) |
 ## Recursion
 |  |
@@ -469,6 +470,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0713-subarray-product-less-than-k](https://github.com/HackHero433/Leetcode-cpp/tree/master/0713-subarray-product-less-than-k) |
 | [0724-find-pivot-index](https://github.com/HackHero433/Leetcode-cpp/tree/master/0724-find-pivot-index) |
 | [0974-subarray-sums-divisible-by-k](https://github.com/HackHero433/Leetcode-cpp/tree/master/0974-subarray-sums-divisible-by-k) |
+| [1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons](https://github.com/HackHero433/Leetcode-cpp/tree/master/1420-build-array-where-you-can-find-the-maximum-exactly-k-comparisons) |
 | [2256-minimum-average-difference](https://github.com/HackHero433/Leetcode-cpp/tree/master/2256-minimum-average-difference) |
 | [2875-minimum-size-subarray-in-infinite-array](https://github.com/HackHero433/Leetcode-cpp/tree/master/2875-minimum-size-subarray-in-infinite-array) |
 ## Enumeration
