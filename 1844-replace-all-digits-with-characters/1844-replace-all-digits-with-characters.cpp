@@ -4,10 +4,10 @@ public:
         int n=s.size();
 
         for(int i=1;i<n;i+=2){
-           int ch = 'a';
-           int digit= 1;
+          // int ch = 'a';
+          // int digit= 1;
 
-           int res= ch + digit;
+          // int res= ch + digit;
 
            s[i] = s[i-1] + (s[i] - '0');
         }
