@@ -1,35 +1,20 @@
-
 class Solution {
 public:
-    int n;
-    int m;
-    int dp[1001][1001];
-
-    int solve(string &s1, string &s2, int i, int j) {
-
-        if(i >= s1.size() || j >= s2.size()) {
-            return 0;
+    int longestCommonSubsequence(string text1, string text2) {
+        int n= text1.size();
+        int m=text2.size();
+        vector<vector<int>> dp(n+1, vector<int>(m+1));
+        for(int i=0;i<n+1;i++){
+            for(int j=0;j<m+1;j++){
+                if(i==0 || j==0)
+                  dp[i][j]=0;
+                else if(text1[i-1]==text2[j-1])
+                 dp[i][j]= 1+ dp[i-1][j-1];
+                else
+                 dp[i][j]= max(dp[i][j-1],dp[i-1][j]);
+            }
         }
 
-        if(dp[i][j] != -1) {
-            return dp[i][j];
-        }
-
-        if(s1[i] == s2[j]) {
-            return dp[i][j] = 1 + solve(s1, s2, i+1, j+1);
-        }
-        else {
-            return dp[i][j] = max(
-                solve(s1, s2, i, j+1),
-                solve(s1, s2, i+1, j)
-            );
-        }
-    }
-
-    int longestCommonSubsequence(string s1, string s2) {
-        memset(dp, -1, sizeof(dp));
-        int n=s1.size();
-        int m=s2.size();
-        return solve(s1, s2, 0, 0);
+        return dp[n][m];
     }
 };
