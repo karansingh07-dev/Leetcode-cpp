@@ -1,28 +1,18 @@
 class Solution {
 public:
     int minDeletion(string s, int k) {
-        vector<int>arr(26,0);
-        int n= s.size();
-        int count =0;
+        vector<int> arr(26, 0);
 
-
-        
-        for(int i=0;i<n;i++){
-            if(arr[s[i]-'a']==0) count++;
-            arr[s[i]-'a']++;
+        //Count frequency of each character
+        for(char &ch : s) {
+         arr[ch-'a']++;
         }
- 
-          if(count<=k) return 0;
 
-          sort(arr.begin(),arr.end());
+        //Sort them in ascending order
+        sort(arr.begin(),arr.end());
 
-          int del=0;
-          for(int i=0;i<26 && count>k;i++){
-            if(arr[i]!=0){
-                del+=arr[i];
-                count--;
-            }
-          }
-        return del;
+        //Now leave last k unique characters and remove all remaining
+        return accumulate(arr.begin(), arr.end()-k, 0);
     }
 };
+
