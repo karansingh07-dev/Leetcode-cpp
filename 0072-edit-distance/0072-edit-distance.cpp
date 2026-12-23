@@ -1,36 +1,22 @@
 class Solution {
 public:
-     int m,n;
-      int dp[501][501];
-      int solve(string &word1,string &word2 , int i ,int j){
-          if(i==m){          
-            return n-j;
-          }else if(j==n){
-              return m-i;
-          }
+    
+    int minDistance(string s1, string s2) {
+        int m = s1.size();
+        int n = s2.size();
+        vector<vector<int>> t(m + 1, vector<int>(n + 1));
 
-          if(dp[i][j]!=-1){
-              return dp[i][j];
-          }
-
-          if(word1[i]==word2[j]){
-              return dp[i][j]= solve(word1,word2,i+1,j+1);
-          }else{
-               int insertC = 1 + solve(word1,word2,i,j+1);
-               int deleteC = 1 + solve(word1,word2,i+1,j);
-               int replaceC = 1 + solve(word1,word2,i+1,j+1);
-              
-              return dp[i][j] = min({insertC,deleteC,replaceC});
-              
-          }
-           
-           return -1;
-      }
-     
-    int minDistance(string word1, string word2) {
-         m= word1.size();
-         n= word2.size();
-        memset(dp,-1,sizeof(dp));
-        return solve(word1,word2,0,0);
+        for (int i = 0; i <= m; i++) {
+            for (int j = 0; j <= n; j++) {
+                if (i == 0 || j == 0) {
+                    t[i][j] = i + j;
+                } else if (s1[i - 1] == s2[j - 1]) {
+                    t[i][j] = t[i - 1][j - 1];
+                } else {
+                    t[i][j] = 1 + min({t[i - 1][j], t[i][j - 1],t[i-1][j-1]});
+                }
+            }
+        }
+        return t[m][n];
     }
 };
